@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number Counter Animation</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #4e73df, #1cc88a);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .counter-container {
+        text-align: center;
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .counter {
+        font-size: 50px;
+        font-weight: bold;
+        color: #4e73df;
+    }
+
+    button {
+        margin-top: 10px;
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        background: #1cc88a;
+        color: white;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #17a673;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="counter-container">
+    <h1>Number Counter Animation</h1>
+    <div class="counter" id="counter">0</div>
+
+    <button onclick="startCounter()">Start</button>
+    <button onclick="stopCounter()">Stop</button>
+</div>
+
+<script>
+let count = 0;
+let target = 100;
+let speed = 1000;
+let interval = null;
+
+function startCounter() {
+    const counter = document.getElementById("counter");
+
+    // prevent multiple intervals
+    if (interval !== null) return;
+
+    interval = setInterval(() => {
+        count++;
+        counter.innerText = count;
+
+        if (count >= target) {
+            clearInterval(interval);
+            interval = null;
+        }
+    }, speed);
+}
+
+function stopCounter() {
+    clearInterval(interval);
+    interval = null;
+}
+</script>
+
+</body>
+</html>
